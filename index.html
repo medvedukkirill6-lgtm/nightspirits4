@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nightspirits</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+html,body{
+height:100%;
+overflow:hidden;
+}
+
+body{
+position:relative;
+height:100dvh;
+background-image:url("./anime.jpg");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.35);
+}
+
+.menu-btn{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+z-index:2;
+
+width:220px;
+height:70px;
+
+border:none;
+border-radius:20px;
+
+background:#000;
+color:white;
+
+font-size:24px;
+cursor:pointer;
+}
+
+.menu{
+position:absolute;
+top:60%;
+left:50%;
+
+transform:translate(-50%,20px);
+
+display:flex;
+flex-direction:column;
+gap:20px;
+
+opacity:0;
+pointer-events:none;
+transition:.4s;
+
+z-index:2;
+}
+
+.menu.active{
+opacity:1;
+transform:translate(-50%,0);
+pointer-events:auto;
+}
+
+.link-btn{
+text-decoration:none;
+color:white;
+
+padding:18px 40px;
+
+border:2px solid white;
+border-radius:18px;
+
+background:black;
+text-align:center;
+}
+
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<button class="menu-btn" onclick="toggleMenu()">
+OPEN MENU
+</button>
+
+<div class="menu" id="menu">
+
+<a class="link-btn"
+href="https://www.tiktok.com/@likespirits2?is_from_webapp=1&sender_device=pc">
+MY TIKTOK
+</a>
+
+<a class="link-btn"
+href="https://discord.gg/v3UnfCxw">
+DISCORD
+</a>
+
+<a class="link-btn"
+href="https://t.me/+p2Gb9aBhtaUyZTg8">
+TELEGRAM
+</a>
+
+</div>
+
+<script>
+function toggleMenu(){
+document.getElementById("menu")
+.classList.toggle("active")
+}
+</script>
+
+</body>
+</html>
